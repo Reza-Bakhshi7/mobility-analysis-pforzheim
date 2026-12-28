@@ -1,103 +1,70 @@
-# 🚲 Mobility Analysis Pforzheim — GIS & Data Visualization
+# Mobilitätsanalyse Pforzheim · Mobility Analysis Pforzheim
 
-A spatial analysis of urban mobility infrastructure in Pforzheim (Baden-Württemberg), evaluating the accessibility and distribution of public transport, bikesharing, and e-scooter services across the city.
+GIS analysis by **Mohammadreza Bakhshi** on the question: how well are the parts of Pforzheim (Baden-Württemberg) served by bus, bike sharing and e-scooter sharing, and how does Hochschule Pforzheim compare with the city centre?
 
-**Course:** SUM 3 III.1 — Data Analysis and Visualization  
-**University:** HfWU Nürtingen-Geislingen  
-**Date:** August 2025
+Individual seminar paper in the module *SUM 3 III.1 Data Analysis and Visualization*, M.Sc. Sustainable Mobilities, HfWU Nürtingen-Geislingen, submitted on 8 August 2025. All spatial analysis and maps were made in QGIS.
 
----
+![Multi-modal access zone: areas with bus, bike sharing and e-scooter sharing within 200 m](maps/06_multimodal_access_zone.jpg)
 
-## 📋 Overview
+## Kurzfassung
 
-This project uses GIS techniques to assess how well different parts of Pforzheim are served by sustainable mobility options. A special focus is placed on the accessibility challenges around **Hochschule Pforzheim**, which serves thousands of students daily but lies outside the city's multimodal core.
+Die Einzelarbeit untersucht mit offenen Daten und QGIS, wo in Pforzheim Bus, Bikesharing und E-Scooter-Sharing gemeinsam in 200 m Entfernung erreichbar sind. Das Angebot bündelt sich in der Innenstadt und entlang der Bahnachse. Der Hauptcampus der Hochschule an der Tiefenbronner Straße liegt außerhalb aller multimodalen Zonen. Eingesetzt wurden Puffer und Verschneidung, Netzwerkanalyse, Heatmap und eine Flächenzerschneidung durch das Hauptstraßennetz. Der vollständige Bericht liegt auf Englisch vor.
 
-### Key Findings
-- **61% of trips** in Pforzheim are made by private car (MiD 2017)
-- Only **8% public transport** and **6% bicycle** mode share
-- Multimodal accessibility is heavily concentrated in the city center
-- The university's main campus has **no coverage** in the 200m multi-modal access zone
+## Findings
 
----
+- **The service is centred on the inner city.** Areas with all three services within 200 m form one large zone around the main station. Further out they break up into single patches.
+- **The main campus lies outside every multi-modal zone.** On the maps the missing element is bike sharing: no station is shown near the campus. E-scooters were present, with 15 vehicles within 200 m of the campus area in the snapshot used.
+- **The road network cuts the city into 102 zones of very uneven size.** The median is 7.4 ha, the mean 86.3 ha and the largest zone 14.7 km².
+- **The car dominates.** 61 % of trips in Pforzheim are made by car, as driver or passenger (MiD 2017).
 
-## 🗺️ Maps Produced
+The paper recommends sharing stations at the campus, a sharing partnership for students, better bus connections in the south, and spatial analysis as a regular part of planning.
 
-| Map | Description |
-|-----|-------------|
-| Overview Map | City boundary, districts, street network |
-| Bus Stops | Distribution of public transport nodes |
-| Bike & E-Scooter Sharing | Spatial distribution of shared micro-mobility |
-| 10-Minute Walk Isochrone | Walking accessibility from city center |
-| Heatmap | Concentration of shared mobility services |
-| Multi-Modal Access Zone | Areas with bus + bike + scooter within 200m |
-| City Area / Mesh Analysis | Road-based fragmentation of urban space |
+## Maps
 
----
+| | |
+| --- | --- |
+| ![Bus stops](maps/02_bus_stops.jpg) **Bus stops** | ![Bike and e-scooter sharing](maps/03_bike_scooter_sharing.jpg) **Bike and e-scooter sharing** |
+| ![Ten-minute walk](maps/04_walking_10min.jpg) **Ten-minute walk from the centre** | ![Heatmap](maps/05_heatmap.jpg) **Sharing heatmap** |
 
-## 🔧 Methods & Tools
+All maps, including the overview and the mesh map, are in [maps/](maps/README.md).
 
-- **QGIS** — All spatial analysis and map production
-- **Buffer Analysis** — 200m around bus stops, bike & scooter stations
-- **Heatmapping** — Service concentration visualization
-- **Network Analysis** — 10-minute walking isochrone (4 km/h)
-- **Mesh/Fragmentation Analysis** — Road-based area segmentation (102 zones)
-- **Coordinate System:** EPSG:25832 (ETRS89 / UTM zone 32N)
+## Method
 
----
+| Step | QGIS method | Parameters |
+| --- | --- | --- |
+| Walking distance | Network analysis from the city centre, interpolated to a raster and to distance bands | about 4 km/h, 10 minutes, 70 m bands up to 700 m |
+| Sharing density | Heatmap of the combined bike and e-scooter points | |
+| Multi-modal access zone | Buffer around each service, then the area common to all three | 200 m |
+| Mesh analysis | City area cut by the buffered main road network, area statistics per zone | 102 zones |
 
-## 📊 Data Sources
+Coordinate reference system: EPSG:25832 (ETRS89 / UTM zone 32N).
 
-| Dataset | Source |
-|---------|--------|
-| City boundary & street network | [Geofabrik / OpenStreetMap](https://download.geofabrik.de) |
-| Bikesharing stations BW | [MobiData BW](https://mobidata-bw.de/dataset/bikesh) |
-| E-Scooter sharing stations BW | [MobiData BW](https://mobidata-bw.de/dataset/escootch) |
-| Radnetz BW (cycle network) | [MobiData BW](https://mobidata-bw.de/dataset/radnetz-bw) |
-| Modal split data | [Mobilität in Deutschland 2017](https://www.mobilitaet-in-deutschland.de) |
-| Basemaps | OpenStreetMap, TopPlusOpen WMS (BKG) |
+## Open the project
 
----
+1. Download the repository with **Code → Download ZIP** and extract it.
+2. Open `qgis/pforzheim_mobility.qgz` in QGIS. Keep the folders `qgis/` and `data/` next to each other.
 
-## 📁 Repository Structure
+The project was saved with QGIS 3.40.6. The OpenStreetMap basemap needs an internet connection.
 
-```
-mobility-analysis-pforzheim/
-├── README.md
-├── maps/                    # Exported map images (PNG/PDF)
-│   ├── 01_overview.png
-│   ├── 02_bus_stops.png
-│   ├── 03_bike_scooter_sharing.png
-│   ├── 04_walking_isochrone.png
-│   ├── 05_heatmap.png
-│   ├── 06_multimodal_access_zone.png
-│   └── 07_city_area_mesh.png
-├── qgis/                    # QGIS project file(s)
-│   └── pforzheim_mobility.qgz
-├── data/                    # Raw/processed data (or links)
-│   └── README.md            # Data source descriptions
-└── docs/
-    └── seminar_paper.pdf    # Full seminar paper
-```
+| Folder | Content |
+| --- | --- |
+| [docs/](docs/README.md) | Full report (PDF, English) and corrections to it |
+| [maps/](maps/README.md) | Exported maps |
+| [data/](data/README.md) | GeoPackage layers with description |
+| [qgis/](qgis/README.md) | QGIS project |
 
----
+## Limits
 
-## 📌 Recommendations
+- The e-scooter layer is a snapshot of 424 free-floating vehicles from 16 May 2025, about 10:00. The report and the maps call them stations. The pattern changes during the day.
+- Buffers use straight-line distance. Real walking distances are longer.
+- The analysis covers location only. Departure frequency, capacity and actual use are not included.
+- The layers for bus stops, bike sharing stations, the cycle network, the heatmap and the access zone are visible on the maps but not included as data.
+- Some figures in the report have been corrected here. See [docs/](docs/README.md).
 
-1. Add bike and scooter stations near Hochschule Pforzheim (Tiefenbronner Straße)
-2. Introduce micro-mobility partnerships for the university (student tariff)
-3. Improve bus frequency in the southern districts
-4. Use spatial analysis for future mobility planning to prevent exclusion
+## Sources and rights
 
----
+OpenStreetMap via Geofabrik, MobiData BW, Verkehrsministerium Baden-Württemberg (RadNETZ), BKG TopPlusOpen, MiD 2017. Credits and licences: [SOURCES_AND_RIGHTS.md](SOURCES_AND_RIGHTS.md).
 
-## 📄 License
+## Author
 
-This project was created for academic purposes at HfWU Nürtingen-Geislingen. Data sources are credited above.
-
----
-
-## 👤 Author
-
-**Mohammadreza (Reza) Bakhshi**  
-M.Sc. Sustainable Mobilities — HfWU Nürtingen-Geislingen  
-[LinkedIn](https://www.linkedin.com/in/m-rezabakhshi) · [GitHub](https://github.com/Reza-Bakhshi7)
+**Mohammadreza Bakhshi**, M.Sc. student in Sustainable Mobilities, HfWU Nürtingen-Geislingen · [GitHub](https://github.com/Reza-Bakhshi7) · [LinkedIn](https://www.linkedin.com/in/m-rezabakhshi)

@@ -1,0 +1,5 @@
+*.gpkg-*
+*.qgz~
+*.qgs~
+.DS_Store
+Thumbs.db
